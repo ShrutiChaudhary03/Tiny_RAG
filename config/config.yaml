@@ -1,0 +1,26 @@
+system:
+  es_url: "http://localhost:9200"
+  qdrant_url: "http://localhost:6333"
+  ollama_url: "http://localhost:11434/api/generate"
+  embedding_model: "all-MiniLM-L6-v2"
+  llm_model: "qwen2.5:14b"
+
+indices:
+  large:
+    es: "culturax_hybrid_10k"
+    qdrant: "culturax_semantic_10k"
+    file: "culturax_pl_clean_10k_reach.jsonl"
+  small:
+    es: "articles_hybrid_30"
+    qdrant: "articles_semantic_30"
+    file: "articles_30.jsonl"
+
+search:
+  retrieval_limit: 8
+  fusion_limit: 10
+  final_context_limit: 5
+  chunk_size: 300
+  chunk_overlap: 50
+
+memory:
+  file: "memory/pending.json"
